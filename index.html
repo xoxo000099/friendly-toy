@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玩具總動員 Toy Party｜一年級雙語生活</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%234a3428' stroke-width='5'%3E%3Ccircle cx='24' cy='26' r='14' fill='%23c98b5a'/%3E%3Ccircle cx='76' cy='26' r='14' fill='%23c98b5a'/%3E%3Ccircle cx='50' cy='55' r='38' fill='%23c98b5a'/%3E%3Cellipse cx='50' cy='68' rx='16' ry='12' fill='%23f3d3b0'/%3E%3C/g%3E%3Ccircle cx='36' cy='50' r='5' fill='%234a3428'/%3E%3Ccircle cx='64' cy='50' r='5' fill='%234a3428'/%3E%3Cellipse cx='50' cy='63' rx='6' ry='4' fill='%234a3428'/%3E%3C/svg%3E">
+<meta name="description" content="一年級雙語生活｜玩具總動員 Toy Party：玩具單字、性別平等、尊重、分享與愛惜玩具的互動課程">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#4a3428; --paper:#fffaf0; --pink:#ff9ec7; --yellow:#ffd36e; --blue:#9ad3f5;
+  --green:#7fd18b; --red:#ff7b7b; --purple:#b08cff; --orange:#ff9e6e;
+  --sketch:24px; --pill:999px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Fredoka','Huninn','jf-openhuninn','PingFang TC','Microsoft JhengHei',sans-serif;
+  color:var(--ink); background:var(--paper);
+  background-image:radial-gradient(#f0e2c8 1.3px,transparent 1.4px);
+  background-size:22px 22px; min-height:100vh; overflow-x:hidden;
+}
+.zh{font-family:'Huninn','jf-openhuninn','PingFang TC','Microsoft JhengHei',sans-serif}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.wob{filter:url(#wob)}
+.sketch{border:3px solid var(--ink);border-radius:var(--sketch)}
+.wrap{max-width:1180px;margin:0 auto;padding:var(--lift,10vh) 18px 30px;transition:padding .3s}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.title{display:flex;align-items:center;gap:10px}
+.title svg{width:56px;height:56px}
+.title h1{margin:0;font-size:clamp(22px,2.6vw,34px);line-height:1.05}
+.title h1 small{display:block;font-size:.5em;font-weight:600;opacity:.75}
+.stickerboard{display:flex;gap:6px;padding:5px 10px;background:#fff;align-items:center}
+.stickerboard .lbl{font-size:14px;margin-right:4px}
+.slot{width:36px;height:36px;border:2.5px dashed #cdb89c;border-radius:50%;display:grid;place-items:center}
+.slot.got{border:none;animation:pop .5s}
+.slot svg{width:36px;height:36px}
+
+nav{display:flex;gap:8px;margin:10px 0 10px;flex-wrap:wrap}
+nav button{flex:1 1 140px;background:#fff;border:3px solid var(--ink);border-radius:var(--sketch);
+  padding:8px 10px;font-size:17px;display:flex;align-items:center;gap:8px;transition:transform .15s}
+nav button .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2.5px solid var(--ink);flex:none}
+nav button:hover{transform:translateY(-3px)}
+nav button.on{background:var(--yellow);transform:translateY(-2px);box-shadow:0 5px 0 rgba(74,52,40,.15)}
+nav button .t{text-align:left;line-height:1.15}
+nav button .t small{display:block;font-size:13px;opacity:.75}
+
+section.station{display:none;background:#fff;padding:18px 20px 22px;position:relative;animation:fadeUp .4s}
+section.station.on{display:block}
+.sec-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{margin:0;font-size:clamp(24px,3vw,34px)}
+.sec-head .sub{font-size:18px;opacity:.8}
+.tip{display:inline-block;background:#fff6d6;padding:6px 14px;font-size:17px;margin:4px 0 10px;border:2.5px solid var(--ink);border-radius:var(--sketch)}
+.say{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  border:2.5px solid var(--ink);background:var(--blue);font-size:19px;vertical-align:middle;flex:none}
+.say:active{transform:scale(.9)}
+.btn{background:var(--yellow);border:3px solid var(--ink);border-radius:var(--sketch);padding:10px 22px;font-size:20px;font-weight:600}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.green{background:var(--green)}
+.hidden{display:none!important}
+
+/* ---------- station 1 gacha ---------- */
+.gacha{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:20px;align-items:start}
+.machine{position:relative}
+.machine svg{width:100%;height:auto;display:block}
+#crank{cursor:pointer;transform-box:fill-box;transform-origin:center}
+#crank.spin{animation:spin .9s ease-in-out}
+.machine .hint{position:absolute;right:-6px;top:62%;background:var(--pink);padding:4px 10px;font-size:16px;
+  border:2.5px solid var(--ink);border-radius:var(--sketch);animation:bob 1.4s infinite}
+.reveal{min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.capsule{width:170px;height:170px;position:relative;cursor:pointer;animation:drop .8s cubic-bezier(.3,1.5,.6,1)}
+.capsule .top,.capsule .bot{position:absolute;left:0;width:170px;height:85px;transition:transform .5s}
+.capsule .top{top:0}.capsule .bot{bottom:0}
+.capsule.open .top{transform:translate(-60px,-40px) rotate(-35deg);opacity:0;transition:all .6s}
+.capsule.open .bot{transform:translate(60px,40px) rotate(30deg);opacity:0;transition:all .6s}
+.capsule .tap{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:17px;animation:bob 1.2s infinite}
+.toycard{display:flex;flex-direction:column;align-items:center;animation:pop .6s}
+.toycard .big{width:190px;height:190px}
+.toycard .word{font-size:48px;font-weight:700;display:flex;align-items:center;gap:12px}
+.toycard .word .zh{font-size:26px;font-weight:400;opacity:.8}
+.likers{display:flex;gap:26px;margin-top:6px;align-items:flex-end}
+.liker{display:flex;flex-direction:column;align-items:center}
+.liker svg{width:84px;height:112px}
+.bubble{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:6px 12px;font-size:18px;position:relative;margin-bottom:6px}
+.bubble:after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.everyone{margin-top:10px;font-size:22px;background:#e9fbe9;padding:6px 16px;border:2.5px solid var(--ink);border-radius:var(--sketch)}
+.shelf{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;background:#f8ecd8;padding:10px 12px;border:3px solid var(--ink);border-radius:var(--sketch);
+  justify-content:center;position:relative}
+.shelf:before{content:"玩具櫃 Toy Shelf";position:absolute;top:-14px;left:18px;background:#fff;padding:0 8px;font-size:15px;border-radius:8px}
+.shelf .it{width:84px;text-align:center;font-size:15px;cursor:pointer}
+.shelf .it svg{width:70px;height:70px}
+.shelf .it.no svg{filter:grayscale(1) opacity(.18)}
+.shelf .it.no span{visibility:hidden}
+
+/* ---------- station 2 stamp ---------- */
+.stampgame{display:grid;grid-template-columns:1fr 190px;gap:18px;align-items:start}
+.paper{position:relative;min-height:380px;background:#fffdf6;padding:16px;overflow:hidden;
+  background-image:repeating-linear-gradient(#fffdf6 0 34px,#e8eefc 34px 36px)}
+.paper .num{position:absolute;top:10px;right:16px;font-size:16px;opacity:.7}
+.scene2{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:6px;padding-right:130px}
+.scene2 .kid{width:140px;height:186px}
+.scene2 .toy{width:96px;height:96px}
+.scene2 .bubble{font-size:24px;max-width:420px;align-self:flex-start;margin-top:10px}
+.scene2 .bubble:after{left:16px;margin:0;bottom:auto;top:50%;left:-12px;border:8px solid transparent;border-right-color:var(--ink);border-left:0;margin-top:-8px}
+.scene2 .bubble .zh{display:block;font-size:17px;opacity:.75;margin-top:4px}
+.imprint{position:absolute;width:130px;height:130px;pointer-events:none;animation:stampIn .35s ease-out forwards;z-index:4}
+.feedback{margin-top:10px;padding:10px 14px;font-size:19px;border:2.5px solid var(--ink);border-radius:var(--sketch);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.feedback.ok{background:#e9fbe9}.feedback.no{background:#ffecec}
+.feedback b{font-size:21px}
+.tray{display:flex;flex-direction:column;gap:18px;align-items:center;padding-top:10px}
+.stamp{width:150px;user-select:none;touch-action:none;cursor:grab;text-align:center;font-size:18px}
+.stamp svg{width:130px;height:130px;transition:transform .15s}
+.stamp:hover svg{transform:rotate(-6deg) translateY(-4px)}
+.ghost{position:fixed;z-index:999;pointer-events:none;width:130px;height:130px;transform:translate(-50%,-70%) rotate(-8deg)}
+.progress{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.progress i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);display:block}
+.progress i.done{background:var(--green)}
+.progress i.cur{background:var(--yellow)}
+
+/* ---------- station 3 theater ---------- */
+.theater{position:relative;border:3px solid var(--ink);border-radius:var(--sketch);overflow:hidden}
+.curtain{background:linear-gradient(#ffb4b4,#ff8f8f);height:34px;border-bottom:3px solid var(--ink);
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 10px,transparent 10px 28px)}
+.stage3{position:relative;height:270px;background:linear-gradient(#fff7e6 0 72%,#f2d3a6 72%)}
+.stage3 .k{position:absolute;bottom:18px;width:150px;height:200px;transition:transform .4s}
+.stage3 .k.l{left:16%}.stage3 .k.r{right:16%}
+.stage3 .t3{position:absolute;bottom:24px;width:92px;height:92px;transition:left .9s cubic-bezier(.5,1.6,.5,1),bottom .9s}
+.stage3 .heart{position:absolute;font-size:40px;animation:floatUp 1.4s forwards}
+.stage3 .say3{position:absolute;top:10px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:5px 12px;font-size:20px;max-width:260px;animation:pop .4s}
+.q3{padding:12px 16px 16px}
+.q3 .prob{font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.choice{background:#fff;border:3px solid var(--ink);border-radius:var(--sketch);padding:10px 10px;font-size:19px;text-align:left;min-height:84px;transition:transform .15s}
+.choice:hover{transform:translateY(-3px);background:#fffbe8}
+.choice .en{display:block;font-size:21px;font-weight:600}
+.choice.wrong{background:#ffecec;animation:shake .4s}
+.choice.right{background:#e9fbe9}
+.meter{display:flex;align-items:center;gap:6px;font-size:17px;position:absolute;top:44px;right:14px;background:#fff;padding:3px 10px;border:2.5px solid var(--ink);border-radius:var(--sketch);z-index:3}
+.meter .h{color:#f1dde5}
+.meter .h.on{color:#ff6fa8;animation:pop .5s}
+
+/* ---------- station 4 hospital ---------- */
+.hosp-steps{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.hosp-steps span{padding:4px 12px;border:2.5px solid var(--ink);border-radius:var(--sketch);font-size:16px;background:#fff}
+.hosp-steps span.on{background:var(--pink)}
+.hosp-steps span.done{background:var(--green)}
+.hstage{position:relative;height:clamp(300px,48vh,420px);border:3px solid var(--ink);border-radius:var(--sketch);overflow:hidden;touch-action:none;user-select:none;
+  background:linear-gradient(#eaf7ff 0 70%,#d8ecd2 70%)}
+.hstage .patient{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%)}
+.mud{position:absolute;width:56px;height:46px;pointer-events:none}
+.sponge{position:absolute;width:86px;height:70px;pointer-events:none;z-index:5;transform:translate(-50%,-50%) rotate(-10deg)}
+.drag{position:absolute;cursor:grab;touch-action:none;z-index:3;transition:transform .15s}
+.drag.dragging{cursor:grabbing;transform:scale(1.15) rotate(-6deg);z-index:9;transition:none}
+.drag.back{transition:left .35s,top .35s}
+.target{position:absolute;border:3px dashed #e0688f;border-radius:50%;animation:pulse 1.2s infinite}
+.sparkle{position:absolute;font-size:30px;pointer-events:none;animation:floatUp 1.2s forwards}
+.htext{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:20px;margin:10px 0 0}
+.htext b{font-size:24px}
+
+/* ---------- station 5 promise ---------- */
+.promises{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pcard{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:3px solid var(--ink);border-radius:var(--sketch);cursor:pointer;transition:transform .15s}
+.pcard:hover{transform:translateY(-2px)}
+.pcard .box{width:46px;height:46px;flex:none}
+.pcard .txt{font-size:19px;line-height:1.3;flex:1}
+.pcard .txt .en{font-size:22px;font-weight:600;display:block}
+.pcard.on{background:#fff6d6}
+.badgearea{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.badge{width:300px;max-width:90%;animation:pop .7s}
+.badge svg{width:100%;height:auto}
+.nameinput{font-family:inherit;font-size:22px;padding:6px 12px;border:3px solid var(--ink);border-radius:var(--sketch);text-align:center;width:220px;background:#fff}
+
+/* ---------- station 0 learn ---------- */
+.lesson{position:relative}
+.slide{display:none;min-height:380px;animation:fadeUp .4s}
+.slide.on{display:block}
+.slide h3{font-size:clamp(24px,3vw,32px);margin:4px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slide h3 .tag{font-size:15px;background:var(--pink);padding:2px 10px;border:2.5px solid var(--ink);border-radius:var(--sketch)}
+.lnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.lnav .dots{display:flex;gap:6px}
+.lnav .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:block;cursor:pointer}
+.lnav .dots i.on{background:var(--pink)}
+.lnav button:disabled{opacity:.35;cursor:default;transform:none}
+.phr{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:var(--sketch);padding:8px 12px;margin:6px 0}
+.phr .en{display:block;font-size:24px;font-weight:600}
+.phr .zh{display:block;font-size:17px;opacity:.8}
+.phr > div{flex:1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vcard{background:#fff;border:3px solid var(--ink);border-radius:var(--sketch);text-align:center;padding:8px;cursor:pointer;transition:transform .15s}
+.vcard:hover{transform:translateY(-4px);background:#fff6d6}
+.vcard svg{width:96px;height:96px}
+.vcard .en{font-size:24px;font-weight:700;display:block}
+.vcard .zh{font-size:17px;opacity:.8}
+.big-banner{text-align:center;font-size:clamp(26px,3.4vw,38px);font-weight:700;background:#ffe3f0;padding:10px 16px;margin:12px auto;border:3px solid var(--ink);border-radius:var(--sketch);max-width:760px}
+.big-banner .zh{display:block;font-size:.6em;font-weight:400}
+.who{display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.who .kd{width:120px;height:160px}.who .ty{width:86px;height:86px}
+.panel{background:#fffdf6;border:3px solid var(--ink);border-radius:var(--sketch);padding:10px;text-align:center}
+.panel .bubble{display:inline-block;font-size:21px}
+.think{background:#eef7ff;border:2.5px dashed var(--ink);border-radius:18px;padding:10px 14px;font-size:20px;margin-top:10px}
+.think b{color:#d9578f}
+.agenda{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.agenda div{background:#fff;border:3px solid var(--ink);border-radius:var(--sketch);padding:12px 8px;text-align:center;font-size:19px}
+.agenda div b{display:block;font-size:30px}
+.blank{display:inline-block;min-width:150px;border-bottom:4px solid var(--ink);text-align:center;color:#d9578f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:flex;align-items:center;gap:4px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:2px 12px 2px 4px;font-size:18px}
+.chip svg{width:38px;height:38px}
+.rules{list-style:none;padding:0;margin:8px 0}
+.rules li{font-size:20px;margin:6px 0;padding-left:34px;position:relative}
+.rules li:before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 21 L17 31 L34 9' fill='none' stroke='%23d9578f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.music{background:#fff;border:3px solid var(--ink);border-radius:var(--sketch);padding:5px 9px;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.music.on{background:#ffe3f0}
+.music .nt{display:inline-block}
+.music.on .nt{animation:bob 1s infinite}
+@media (max-width:820px){.cols,.cols3,.agenda{grid-template-columns:1fr}.vgrid{grid-template-columns:repeat(2,1fr)}}
+.btn,.tip,.music,.hosp-steps span,.meter,.everyone,.slide h3 .tag,.chip{border-radius:var(--pill)!important}
+.sketch,nav button,.choice,.pcard,.vcard,.panel,.phr,.feedback,.big-banner,.agenda div,.shelf,.hstage,.theater,.paper,.toast{box-shadow:0 4px 0 rgba(74,52,40,.12)}
+.ic{width:1.15em;height:1.15em;vertical-align:-.22em;display:inline-block;overflow:visible}
+.say .ic{width:24px;height:24px;vertical-align:0}
+.meter .h{display:inline-flex}.meter .h .ic{width:24px;height:24px}
+.sparkle .ic{width:34px;height:34px}
+.stage3 .heart .ic{width:40px;height:40px}
+.agenda div b .ic,.agenda div b svg{width:64px;height:64px}
+.confetti{position:fixed;top:-20px;width:12px;height:16px;z-index:1000;pointer-events:none;animation:fall linear forwards}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:1001;background:#fff;padding:18px 28px;border:3px solid var(--ink);border-radius:var(--sketch);
+  font-size:28px;text-align:center;animation:pop .5s;box-shadow:6px 8px 0 rgba(74,52,40,.15)}
+.toast svg{width:110px;height:110px;display:block;margin:0 auto 4px}
+
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes drop{0%{transform:translateY(-220px) rotate(-90deg);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes stampIn{0%{transform:scale(2.2) rotate(-25deg);opacity:0}70%{transform:scale(.92) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:.92}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes floatUp{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-90px) scale(1.2)}}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.6}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes wiggle{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.wiggle{animation:wiggle .5s 2}
+
+@media (max-width:820px){
+  .gacha,.stampgame{grid-template-columns:1fr}
+  .tray{flex-direction:row;justify-content:center}
+  .choices,.promises{grid-template-columns:1fr}
+  .stage3 .k.l{left:4%}.stage3 .k.r{right:4%}
+}
+</style>
+</head>
+<body>
+<!-- hand-drawn wobble filter -->
+<svg width="0" height="0" style="position:absolute">
+  <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+</svg>
+
+<div class="wrap">
+<header>
+  <div class="title">
+    <span id="logo"></span>
+    <h1>玩具總動員 Toy Party!<small>一年級雙語生活｜大家一起玩</small></h1>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="music" id="fsBtn"><span data-ic="full"></span> <span class="zh" id="fslbl">全螢幕</span></button><button class="music" id="upBtn" title="畫面往上"><span data-ic="up"></span></button><button class="music" id="downBtn" title="畫面往下"><span data-ic="down"></span></button><button class="music" id="musicBtn"><span class="nt" data-ic="note"></span><span class="zh" id="mlbl">音樂：關</span></button><div class="stickerboard sketch"><span class="lbl">我的貼紙</span><div class="slot" id="s1"></div><div class="slot" id="s2"></div><div class="slot" id="s3"></div><div class="slot" id="s4"></div><div class="slot" id="s5"></div></div></div>
+</header>
+
+<nav id="nav">
+  <button data-go="0" class="on"><span class="n" style="background:#ffe3f0" data-ic="star"></span><span class="t">一起學<small>Let's Learn</small></span></button>
+  <button data-go="1"><span class="n" style="background:var(--pink)">1</span><span class="t">玩具扭蛋機<small>Toy Capsules</small></span></button>
+  <button data-go="2"><span class="n" style="background:var(--blue)">2</span><span class="t">大家都能玩<small>Everyone Can Play</small></span></button>
+  <button data-go="3"><span class="n" style="background:var(--yellow)">3</span><span class="t">分享小劇場<small>Let's Share</small></span></button>
+  <button data-go="4"><span class="n" style="background:var(--green)">4</span><span class="t">玩具醫院<small>Toy Hospital</small></span></button>
+  <button data-go="5"><span class="n" style="background:var(--purple)">5</span><span class="t">好朋友約定<small>Our Promise</small></span></button>
+</nav>
+
+<!-- 0 LEARN -->
+<section class="station sketch on lesson" id="st0">
+  <div id="slides"></div>
+  <div class="lnav"><button class="btn" id="lprev"><span data-ic="left"></span> Back</button><div class="dots" id="ldots"></div><button class="btn" id="lnext">Next <span data-ic="right"></span></button></div>
+</section>
+
+<!-- 1 GACHA -->
+<section class="station sketch" id="st1">
+  <div class="sec-head"><h2>玩具扭蛋機</h2><span class="sub">Toy Capsules — What toy do you like?</span></div>
+  <div class="tip">轉一轉把手，看看會轉出什麼玩具！ Turn the handle!</div>
+  <div class="gacha">
+    <div class="machine" id="machine"></div>
+    <div class="reveal" id="reveal"><div class="zh" style="font-size:22px;opacity:.6"><span data-ic="left"></span> 點把手轉扭蛋</div></div>
+    <div class="shelf" id="shelf"></div>
+  </div>
+</section>
+
+<!-- 2 STAMP -->
+<section class="station sketch" id="st2">
+  <div class="sec-head"><h2>大家都能玩</h2><span class="sub">Everyone Can Play — OK or Not OK?</span></div>
+  <div class="tip">聽聽小朋友說的話，把印章拖到紙上（或點印章）蓋下去！</div>
+  <div class="stampgame">
+    <div>
+      <div class="paper sketch" id="paper"></div>
+      <div class="progress" id="prog2"></div>
+    </div>
+    <div class="tray">
+      <div class="stamp" data-v="ok" id="stampOk"></div>
+      <div class="stamp" data-v="no" id="stampNo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 THEATER -->
+<section class="station sketch" id="st3">
+  <div class="sec-head"><h2>分享小劇場</h2><span class="sub">Let's Share — What should we do?</span></div>
+  <div class="tip">幫小朋友選一個好方法，讓大家都開心！</div>
+  <div class="theater">
+    <div class="curtain"></div>
+    <div class="meter" id="meter"><span>友誼度</span><span class="h" data-ic="heart"></span><span class="h" data-ic="heart"></span><span class="h" data-ic="heart"></span><span class="h" data-ic="heart"></span></div>
+    <div class="stage3" id="stage3"></div>
+    <div class="q3" id="q3"></div>
+  </div>
+</section>
+
+<!-- 4 HOSPITAL -->
+<section class="station sketch" id="st4">
+  <div class="sec-head"><h2>玩具醫院</h2><span class="sub">Toy Hospital — Take care of your toys!</span></div>
+  <div class="hosp-steps" id="hsteps"><span>① 洗澡 Clean</span><span>② 修理 Fix</span><span>③ 收好 Put away</span></div>
+  <div class="hstage" id="hstage"></div>
+  <div class="htext" id="htext"></div>
+</section>
+
+<!-- 5 PROMISE -->
+<section class="station sketch" id="st5">
+  <div class="sec-head"><h2>好朋友約定</h2><span class="sub">Our Promise — I can do it!</span></div>
+  <div class="tip">一起大聲唸，唸完就點一下打勾 <span data-ic="check"></span></div>
+  <div class="promises" id="promises"></div>
+  <div class="badgearea hidden" id="badgearea">
+    <input class="nameinput zh" id="nm" placeholder="寫上你的名字" maxlength="10">
+    <div class="badge" id="badge"></div>
+  </div>
+</section>
+</div>
+
+<script>
+/* ================= drawing helpers ================= */
+const S = '#4a3428';
+const G = (inner) => `<g stroke="${S}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`;
+const svg = (inner, vb = '0 0 120 120', cls = 'wob') => `<svg viewBox="${vb}" class="${cls}" xmlns="http://www.w3.org/2000/svg">${G(inner)}</svg>`;
+
+function face(cx, cy, s = 1, mood = 'happy') {
+  const dx = 9 * s;
+  let eyes, mouth;
+  if (mood === 'happy') {
+    eyes = `<path d="M${cx-dx-4*s} ${cy} q${4*s} ${-5*s} ${8*s} 0" fill="none"/><path d="M${cx+dx-4*s} ${cy} q${4*s} ${-5*s} ${8*s} 0" fill="none"/>`;
+    mouth = `<path d="M${cx-5*s} ${cy+7*s} q${5*s} ${6*s} ${10*s} 0" fill="none"/>`;
+  } else if (mood === 'sad') {
+    eyes = `<circle cx="${cx-dx}" cy="${cy}" r="${2.6*s}" fill="${S}" stroke="none"/><circle cx="${cx+dx}" cy="${cy}" r="${2.6*s}" fill="${S}" stroke="none"/>
+      <path d="M${cx+dx+2*s} ${cy+4*s} q${-2*s} ${6*s} 0 ${8*s} q${2*s} ${-2*s} 0 ${-8*s}" fill="#9ad3f5" stroke-width="2"/>`;
+    mouth = `<path d="M${cx-5*s} ${cy+11*s} q${5*s} ${-6*s} ${10*s} 0" fill="none"/>`;
+  } else if (mood === 'mad') {
+    eyes = `<circle cx="${cx-dx}" cy="${cy+1*s}" r="${2.6*s}" fill="${S}" stroke="none"/><circle cx="${cx+dx}" cy="${cy+1*s}" r="${2.6*s}" fill="${S}" stroke="none"/>
+      <path d="M${cx-dx-5*s} ${cy-7*s} l${9*s} ${3*s}" /><path d="M${cx+dx+5*s} ${cy-7*s} l${-9*s} ${3*s}"/>`;
+    mouth = `<path d="M${cx-5*s} ${cy+9*s} l${10*s} 0" fill="none"/>`;
+  } else { // wow
+    eyes = `<circle cx="${cx-dx}" cy="${cy}" r="${3*s}" fill="${S}" stroke="none"/><circle cx="${cx+dx}" cy="${cy}" r="${3*s}" fill="${S}" stroke="none"/>`;
+    mouth = `<ellipse cx="${cx}" cy="${cy+9*s}" rx="${3.5*s}" ry="${4.5*s}" fill="#ff8a8a"/>`;
+  }
+  const cheeks = `<ellipse cx="${cx-dx-4*s}" cy="${cy+6*s}" rx="${4*s}" ry="${2.6*s}" fill="#ffb3b3" stroke="none"/><ellipse cx="${cx+dx+4*s}" cy="${cy+6*s}" rx="${4*s}" ry="${2.6*s}" fill="#ffb3b3" stroke="none"/>`;
+  return cheeks + eyes + mouth;
+}
+
+const toyArt = {
+  robot: (o = {}) => `<line x1="60" y1="12" x2="60" y2="26"/><circle cx="60" cy="10" r="5" fill="#ff8a8a"/>
+    <rect x="44" y="102" width="11" height="12" rx="3" fill="#8fa3b8"/><rect x="65" y="102" width="11" height="12" rx="3" fill="#8fa3b8"/>
+    <path d="M38 74 L24 88" fill="none"/><circle cx="22" cy="90" r="5" fill="#ffd36e"/>
+    ${o.noArm ? '' : '<path d="M82 74 L96 88" fill="none"/><circle cx="98" cy="90" r="5" fill="#ffd36e"/>'}
+    <rect x="36" y="64" width="48" height="40" rx="9" fill="#ffd36e"/><circle cx="50" cy="79" r="4" fill="#ff8a8a"/><circle cx="62" cy="79" r="4" fill="#7fd18b"/><circle cx="74" cy="79" r="4" fill="#9ad3f5"/><rect x="47" y="90" width="26" height="5" rx="2" fill="#fff"/>
+    <rect x="32" y="24" width="56" height="40" rx="11" fill="#9ad3f5"/>${face(60, 42, 1.1, o.mood || 'happy')}`,
+  doll: (o = {}) => `<circle cx="36" cy="26" r="10" fill="#8b5a3c"/><circle cx="84" cy="26" r="10" fill="#8b5a3c"/>
+    <path d="M51 98 L49 113 M69 98 L71 113" fill="none"/>
+    <path d="M45 72 L31 88 M75 72 L89 88" fill="none"/><circle cx="30" cy="90" r="4.5" fill="#ffe0c7"/><circle cx="90" cy="90" r="4.5" fill="#ffe0c7"/>
+    <path d="M60 64 L34 102 Q60 110 86 102 Z" fill="#ff9ec7"/>
+    <circle cx="60" cy="44" r="25" fill="#8b5a3c"/><circle cx="60" cy="49" r="20" fill="#ffe0c7"/>
+    <path d="M40 46 Q42 27 60 27 Q78 27 80 46 Q70 35 60 39 Q50 35 40 46Z" fill="#8b5a3c"/>
+    ${face(60, 51, .9, o.mood || 'happy')}<path d="M51 66 L60 71 L51 76Z M69 66 L60 71 L69 76Z" fill="#fff3a0" stroke-width="2.5"/>`,
+  teddy: (o = {}) => `<circle cx="38" cy="28" r="11" fill="#c98b5a"/><circle cx="82" cy="28" r="11" fill="#c98b5a"/>
+    <circle cx="38" cy="28" r="5" fill="#f3c9a0" stroke="none"/><circle cx="82" cy="28" r="5" fill="#f3c9a0" stroke="none"/>
+    <circle cx="38" cy="84" r="9" fill="#c98b5a"/><circle cx="82" cy="84" r="9" fill="#c98b5a"/>
+    <circle cx="46" cy="107" r="9" fill="#c98b5a"/><circle cx="74" cy="107" r="9" fill="#c98b5a"/>
+    <ellipse cx="60" cy="88" rx="22" ry="21" fill="#c98b5a"/><ellipse cx="60" cy="91" rx="12" ry="12" fill="#f3d3b0" stroke="none"/>
+    <circle cx="60" cy="46" r="25" fill="#c98b5a"/><ellipse cx="60" cy="56" rx="11" ry="8" fill="#f3d3b0"/><ellipse cx="60" cy="52" rx="4" ry="3" fill="${S}" stroke="none"/>
+    ${(o.mood === 'sad') ? face(60, 43, 1, 'sad').replace(/<path d="M[^"]*" fill="none"\/>$/, '') + '<path d="M55 63 q5 -4 10 0" fill="none" stroke-width="2.5"/>'
+      : face(60, 43, 1, 'happy').replace(/<path d="M[^"]*" fill="none"\/>$/, '') + '<path d="M56 59 q4 4 8 0" fill="none" stroke-width="2.5"/>'}
+    ${o.ribbon !== false ? '<path d="M48 68 L60 72 L48 77Z M72 68 L60 72 L72 77Z" fill="#ff8a8a" stroke-width="2.5"/>' : ''}`,
+  ball: () => `<circle cx="60" cy="62" r="38" fill="#ff7b7b"/>
+    <path d="M23 54 Q60 42 97 54 L98 66 Q60 54 22 66 Z" fill="#fff3a0"/>
+    <path d="M30 86 Q60 76 90 86 Q84 94 76 98 Q60 92 44 98 Q36 94 30 86Z" fill="#9ad3f5"/>${face(60, 72, .9)}
+    <path d="M38 36 q8 -8 18 -10" fill="none" stroke="#fff" stroke-width="4"/>`,
+  car: () => `<path d="M14 82 L20 60 Q26 48 42 48 L74 48 Q86 48 92 60 L104 64 Q110 66 110 74 L110 84 Q110 88 106 88 L18 88 Q14 88 14 82Z" fill="#7fd18b"/>
+    <path d="M30 60 Q34 54 44 54 L58 54 L58 66 L28 66Z" fill="#cfeffd"/><path d="M64 54 L74 54 Q82 54 86 64 L86 66 L64 66Z" fill="#cfeffd"/>
+    <circle cx="38" cy="90" r="11" fill="${S}"/><circle cx="38" cy="90" r="4" fill="#ddd" stroke="none"/><circle cx="86" cy="90" r="11" fill="${S}"/><circle cx="86" cy="90" r="4" fill="#ddd" stroke="none"/>
+    <circle cx="104" cy="72" r="4" fill="#fff3a0"/>${face(62, 76, .75)}`,
+  blocks: () => `<rect x="18" y="68" width="38" height="38" rx="4" fill="#ff9e6e"/><rect x="62" y="68" width="38" height="38" rx="4" fill="#8fc9ff"/><rect x="40" y="28" width="38" height="38" rx="4" fill="#b6e08a"/>
+    <text x="37" y="96" font-size="24" font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle" fill="${S}" stroke="none">A</text>
+    <text x="81" y="96" font-size="24" font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle" fill="${S}" stroke="none">B</text>
+    ${face(59, 44, .7)}`,
+  kite: () => `<path d="M60 92 Q48 100 58 106 Q68 112 56 118" fill="none"/>
+    <path d="M52 100 l-8 -4 l2 8z M62 108 l8 -4 l-2 8z" fill="#ff8a8a" stroke-width="2"/>
+    <path d="M60 8 L96 48 L60 92 L24 48 Z" fill="#ffcf5c"/><path d="M60 8 L60 92 M24 48 L96 48" fill="none" stroke-width="2" opacity=".5"/>
+    <path d="M60 8 L96 48 L60 48Z" fill="#ffb3c8" stroke-width="2"/>${face(60, 52, .8)}`,
+  top: () => `<path d="M30 46 Q22 40 30 34 M92 34 Q100 40 92 46" fill="none" stroke-width="2.5" opacity=".6"/>
+    <path d="M38 66 L60 104 L82 66Z" fill="#c3ced8"/><circle cx="60" cy="106" r="4" fill="${S}"/>
+    <ellipse cx="60" cy="62" rx="46" ry="17" fill="#9ad3f5"/>
+    <path d="M22 52 L34 40 L46 48 L60 34 L74 48 L86 40 L98 52 Q60 70 22 52Z" fill="#ff7b7b"/>
+    <ellipse cx="60" cy="44" rx="14" ry="7" fill="#ffd36e"/><path d="M60 20 L60 38" stroke-width="5"/>${face(60, 62, .75)}`,
+  bricks: () => `<rect x="34" y="27" width="11" height="8" rx="2" fill="#ffd36e"/><rect x="54" y="27" width="11" height="8" rx="2" fill="#ffd36e"/><rect x="74" y="27" width="11" height="8" rx="2" fill="#ffd36e"/>
+    <rect x="30" y="34" width="60" height="30" rx="4" fill="#ffd36e"/>
+    <rect x="16" y="58" width="11" height="8" rx="2" fill="#ff7b7b"/><rect x="94" y="58" width="11" height="8" rx="2" fill="#ff7b7b"/>
+    <rect x="12" y="64" width="96" height="36" rx="4" fill="#ff7b7b"/>
+    <rect x="30" y="102" width="60" height="10" rx="3" fill="#8fc9ff"/>${face(60, 78, .85)}`,
+  cards: () => `<g transform="rotate(-18 60 70)"><rect x="30" y="26" width="50" height="70" rx="7" fill="#b08cff"/><path d="M55 46 l6 12 l13 2 l-10 9 l3 13 l-12 -7 l-12 7 l3 -13 l-10 -9 l13 -2z" fill="#fff3a0" stroke-width="2"/></g>
+    <g transform="rotate(14 60 70)"><rect x="42" y="26" width="50" height="70" rx="7" fill="#7fd18b"/><path d="M70 40 l-12 22 l10 0 l-6 20 l16 -26 l-10 0 l6 -16z" fill="#ffd36e" stroke-width="2"/></g>
+    <rect x="35" y="30" width="50" height="72" rx="7" fill="#fff"/><rect x="41" y="36" width="38" height="30" rx="4" fill="#9ad3f5"/>
+    <path d="M42 84 L78 84 M42 92 L66 92" stroke-width="2.5" opacity=".5"/>${face(60, 50, .6)}`,
+  slime: () => `<path d="M22 92 Q14 70 30 58 Q36 34 60 34 Q86 34 90 58 Q106 70 98 92 Q100 104 90 104 L30 104 Q20 104 22 92Z" fill="#9be38f"/>
+    <path d="M36 104 Q36 114 42 114 Q48 114 46 104 M74 104 Q74 112 79 112 Q84 112 82 104" fill="#9be38f"/>
+    <path d="M42 48 Q48 42 56 42" fill="none" stroke="#fff" stroke-width="5"/><circle cx="84" cy="80" r="3" fill="#fff" stroke="none"/><circle cx="30" cy="84" r="2.5" fill="#fff" stroke="none"/>${face(60, 70, 1)}`,
+  yoyo: () => `<line x1="60" y1="2" x2="60" y2="32"/><circle cx="60" cy="2" r="4" fill="#fff"/>
+    <circle cx="60" cy="68" r="36" fill="#b08cff"/><circle cx="60" cy="68" r="26" fill="#d9c8ff" stroke-width="2"/>${face(60, 66, .9)}`,
+};
+const TOYS = [
+  {k:'robot', en:'robot', pl:'robots', zh:'機器人'},
+  {k:'doll', en:'doll', pl:'dolls', zh:'洋娃娃'},
+  {k:'teddy', en:'teddy bear', pl:'teddy bears', zh:'泰迪熊'},
+  {k:'top', en:'spinning top', pl:'spinning tops', zh:'戰鬥陀螺'},
+  {k:'car', en:'toy car', pl:'toy cars', zh:'玩具車'},
+  {k:'bricks', en:'bricks', pl:'bricks', zh:'樂高積木'},
+  {k:'cards', en:'cards', pl:'cards', zh:'卡牌'},
+  {k:'slime', en:'slime', pl:'slime', zh:'史萊姆'},
+];
+const toy = (k, o) => svg(toyArt[k](o));
+
+/* kids */
+const KIDS = {
+  Ben: {hair:'short', hc:'#3b2a20', shirt:'#9ad3f5', pants:'#5b7fbf', skin:'#ffe0c7', boy:true},
+  Mia: {hair:'pig', hc:'#6b3f24', shirt:'#b6e08a', pants:'#ff9ec7', skin:'#ffe5cf'},
+  Leo: {hair:'curly', hc:'#2a1f18', shirt:'#ffd36e', pants:'#7a8a99', skin:'#f1c9a5', boy:true},
+  Amy: {hair:'long', hc:'#1f1a17', shirt:'#c9b3ff', pants:'#5b7fbf', skin:'#ffe0c7'},
+};
+function kid(name, mood = 'happy', arms = 'down') {
+  const k = KIDS[name];
+  let back = '', top = '';
+  if (k.hair === 'long') back = `<path d="M28 58 Q24 102 40 104 L80 104 Q96 102 92 58 Z" fill="${k.hc}"/>`;
+  if (k.hair === 'pig') back = `<circle cx="24" cy="64" r="11" fill="${k.hc}"/><circle cx="96" cy="64" r="11" fill="${k.hc}"/>
+     <circle cx="33" cy="56" r="4" fill="#ff8a8a"/><circle cx="87" cy="56" r="4" fill="#ff8a8a"/>`;
+  if (k.hair === 'short') top = `<path d="M30 58 Q26 26 60 26 Q94 26 90 58 Q84 42 66 42 Q62 36 56 42 Q38 42 30 58Z" fill="${k.hc}"/>`;
+  if (k.hair === 'pig' || k.hair === 'long') top = `<path d="M30 60 Q26 26 60 26 Q94 26 90 60 Q86 44 74 40 Q60 48 44 40 Q34 46 30 60Z" fill="${k.hc}"/>`;
+  if (k.hair === 'curly') top = `<g fill="${k.hc}"><circle cx="36" cy="44" r="10"/><circle cx="48" cy="33" r="11"/><circle cx="62" cy="30" r="11"/><circle cx="76" cy="34" r="11"/><circle cx="86" cy="46" r="9"/></g>`;
+  const armL = arms === 'up' ? 'M42 98 L26 76' : 'M42 98 L28 120';
+  const armR = arms === 'up' ? 'M78 98 L94 76' : 'M78 98 L92 120';
+  const hL = arms === 'up' ? [25, 73] : [27, 123];
+  const hR = arms === 'up' ? [95, 73] : [93, 123];
+  return svg(`<rect x="47" y="126" width="11" height="22" rx="3" fill="${k.pants}"/><rect x="63" y="126" width="11" height="22" rx="3" fill="${k.pants}"/>
+    <ellipse cx="50" cy="150" rx="9" ry="5" fill="#fff"/><ellipse cx="72" cy="150" rx="9" ry="5" fill="#fff"/>
+    <path d="${armL}" fill="none"/><path d="${armR}" fill="none"/>
+    <circle cx="${hL[0]}" cy="${hL[1]}" r="5" fill="${k.skin}"/><circle cx="${hR[0]}" cy="${hR[1]}" r="5" fill="${k.skin}"/>
+    ${back}
+    <path d="M40 92 Q60 84 80 92 L84 130 L36 130 Z" fill="${k.shirt}"/>
+    <circle cx="60" cy="60" r="30" fill="${k.skin}"/>${top}${face(60, 64, 1.05, mood)}`, '0 0 120 160');
+}
+
+/* ================= hand-drawn icons ================= */
+const ICONS = {
+  speaker: `<path d="M6 15 h7 l9 -7 v24 l-9 -7 h-7z" fill="#fff"/><path d="M27 14 q5 6 0 12 M31 9 q9 11 0 22" fill="none"/>`,
+  note: `<path d="M18 30 V9 L35 5 V26" fill="none"/><path d="M18 9 L35 5 L35 11 L18 15Z" fill="${S}"/><ellipse cx="13" cy="30" rx="6" ry="5" fill="#ff9ec7"/><ellipse cx="30" cy="26" rx="6" ry="5" fill="#9ad3f5"/>`,
+  full: `<path d="M6 15 V6 H15 M25 6 H34 V15 M34 25 V34 H25 M15 34 H6 V25" fill="none"/>`,
+  up: `<path d="M20 5 L34 20 H25 V35 H15 V20 H6Z" fill="#ffd36e"/>`,
+  down: `<path d="M20 35 L34 20 H25 V5 H15 V20 H6Z" fill="#9ad3f5"/>`,
+  star: `<path d="M20 4 L25 15 L37 16 L28 24 L31 36 L20 30 L9 36 L12 24 L3 16 L15 15Z" fill="#ffd36e"/>`,
+  left: `<path d="M5 20 L18 7 V14 H35 V26 H18 V33Z" fill="#fff"/>`,
+  right: `<path d="M35 20 L22 7 V14 H5 V26 H22 V33Z" fill="#fff"/>`,
+  heart: `<path d="M20 35 C3 24 4 9 13 8 Q18 8 20 14 Q22 8 27 8 C36 9 37 24 20 35Z" fill="currentColor"/><path d="M11 14 q1 -3 4 -3" fill="none" stroke="#fff" stroke-width="2.5"/>`,
+  sparkle: `<path d="M20 3 Q22 18 37 20 Q22 22 20 37 Q18 22 3 20 Q18 18 20 3Z" fill="#fff3a0"/>`,
+  bubble: `<circle cx="20" cy="20" r="13" fill="#e6f6ff"/><path d="M13 16 q2 -5 7 -6" fill="none" stroke="#fff" stroke-width="3"/>`,
+  wrench: `<path d="M9 33 L22 20" stroke-width="7"/><path d="M9 33 L22 20" stroke="#c3ced8" stroke-width="3"/><path d="M20 14 a9 9 0 0 1 13 -8 l-6 6 l2 5 l5 2 l6 -6 a9 9 0 0 1 -8 13 Z" fill="#c3ced8"/>`,
+  hand: `<path d="M15 36 V14 a3.5 3.5 0 0 1 7 0 V22 l8 1.5 q5 1 4 6 l-2 6.5Z" fill="#ffe0c7"/><path d="M22 22 V27 M27 23 V28" fill="none" stroke-width="2"/>`,
+  check: `<path d="M7 21 L17 31 L34 9" fill="none" stroke="#d9578f" stroke-width="5"/>`,
+};
+const ic = n => `<svg viewBox="0 0 40 40" class="ic wob" xmlns="http://www.w3.org/2000/svg">${G(ICONS[n])}</svg>`;
+function fillIcons(root = document) { root.querySelectorAll('[data-ic]').forEach(e => { e.innerHTML = ic(e.dataset.ic); }); }
+fillIcons();
+
+/* ================= sound ================= */
+let AC;
+function tone(f = 600, d = .15, type = 'sine', v = .18, slide = 0) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = f;
+    if (slide) o.frequency.linearRampToValueAtTime(f + slide, AC.currentTime + d);
+    g.gain.setValueAtTime(v, AC.currentTime); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + d);
+    o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + d);
+  } catch (e) {}
+}
+const sfx = {
+  pop: () => tone(520, .12, 'triangle', .2, 380),
+  ding: () => { tone(784, .18, 'sine', .2); setTimeout(() => tone(1046, .3, 'sine', .2), 140); },
+  boop: () => tone(260, .25, 'triangle', .18, -90),
+  thunk: () => tone(110, .18, 'square', .12, -50),
+  crank: () => { for (let i = 0; i < 6; i++) setTimeout(() => tone(300 + i * 40, .05, 'square', .06), i * 120); },
+  yay: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, .22, 'triangle', .18), i * 110)),
+  squeak: () => tone(900, .06, 'sine', .05, 200),
+};
+function speak(t) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-US'; u.rate = .82; u.pitch = 1.1;
+    const v = speechSynthesis.getVoices().find(v => /en-US/.test(v.lang) && /female|samantha|google us/i.test(v.name)) || speechSynthesis.getVoices().find(v => /^en/.test(v.lang));
+    if (v) u.voice = v;
+    duck(true); u.onend = u.onerror = () => duck(false);
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+speechSynthesis && speechSynthesis.getVoices();
+const sayBtn = t => `<button class="say" onclick="speak(${JSON.stringify(t).replace(/"/g, '&quot;')})" title="聽聽看">${ic('speaker')}</button>`;
+
+/* ================= stickers / fx ================= */
+const STICKERS = {
+  1: () => svg(`<circle cx="60" cy="60" r="54" fill="#ff9ec7"/>` + toyArt.yoyo().replace('<line x1="60" y1="2" x2="60" y2="32"/><circle cx="60" cy="2" r="4" fill="#fff"/>', ''), '0 0 120 120', ''),
+  2: () => svg(`<circle cx="60" cy="60" r="54" fill="#9ad3f5"/><path d="M60 92 C20 66 30 34 52 40 Q60 44 60 52 Q60 44 68 40 C90 34 100 66 60 92Z" fill="#ff7b7b"/>${face(60, 60, .8)}`, '0 0 120 120', ''),
+  3: () => svg(`<circle cx="60" cy="60" r="54" fill="#ffd36e"/><path d="M32 62 l16 16 l40 -40" fill="none" stroke-width="9"/>`, '0 0 120 120', ''),
+  4: () => svg(`<circle cx="60" cy="60" r="54" fill="#7fd18b"/><rect x="50" y="26" width="20" height="68" rx="5" fill="#fff"/><rect x="26" y="50" width="68" height="20" rx="5" fill="#fff"/>`, '0 0 120 120', ''),
+  5: () => svg(`<circle cx="60" cy="60" r="54" fill="#b08cff"/><path d="M60 22 L71 47 L98 49 L77 66 L84 93 L60 78 L36 93 L43 66 L22 49 L49 47Z" fill="#fff3a0"/>`, '0 0 120 120', ''),
+};
+const got = new Set();
+function earn(n, msg) {
+  if (got.has(n)) return;
+  got.add(n);
+  const s = document.getElementById('s' + n);
+  s.innerHTML = STICKERS[n](); s.classList.add('got');
+  confetti(); sfx.yay();
+  const t = document.createElement('div');
+  t.className = 'toast zh';
+  t.innerHTML = STICKERS[n]() + msg + '<div style="font-size:18px;margin-top:4px">得到一張貼紙！ You got a sticker!</div>';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2600);
+}
+function confetti() {
+  const cols = ['#ff9ec7', '#ffd36e', '#9ad3f5', '#7fd18b', '#b08cff', '#ff9e6e'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = cols[i % cols.length];
+    c.style.borderRadius = Math.random() > .5 ? '50%' : '3px';
+    c.style.animationDuration = 1.6 + Math.random() * 1.6 + 's';
+    c.style.animationDelay = Math.random() * .4 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3800);
+  }
+}
+function sparkle(parent, x, y, ch = 'sparkle') {
+  const s = document.createElement('div');
+  s.className = 'sparkle'; s.innerHTML = ic(ch);
+  s.style.left = x + 'px'; s.style.top = y + 'px';
+  parent.appendChild(s); setTimeout(() => s.remove(), 1200);
+}
+
+/* ================= nav ================= */
+document.getElementById('logo').innerHTML = toy('teddy');
+function goTo(n) {
+  n = String(n);
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x.dataset.go === n));
+  document.querySelectorAll('.station').forEach(s => s.classList.toggle('on', s.id === 'st' + n));
+  sfx.pop();
+  if (n === '4') hospStart(hospStep);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => goTo(b.dataset.go));
+
+/* ================= BACKGROUND MUSIC (original magical-Christmas waltz) ================= */
+// Original composition: E minor waltz, celesta-like music box + sleigh bells.
+const BPM = 138, BEAT = 60 / BPM;
+const MEL = [ // [midi (0 = rest), beats] 16 bars of 4/4, original melody
+  [76,.5],[79,.5],[84,1],[79,.5],[76,.5],[79,1], [81,.5],[81,.5],[84,1],[81,.5],[77,.5],[81,1],
+  [83,.5],[86,.5],[83,.5],[79,.5],[81,.5],[83,.5],[86,1], [84,1],[79,.5],[76,.5],[72,2],
+  [76,.5],[81,.5],[84,1],[83,.5],[81,.5],[76,1], [77,.5],[81,.5],[84,.5],[81,.5],[77,1],[81,1],
+  [79,.5],[83,.5],[86,.5],[83,.5],[79,.5],[81,.5],[83,1], [84,1],[88,1],[84,2],
+  [81,1],[84,1],[89,1],[84,1], [79,1],[76,.5],[79,.5],[84,2],
+  [81,.5],[83,.5],[84,.5],[86,.5],[88,1],[84,1], [86,2],[83,1],[79,1],
+  [76,.5],[79,.5],[84,1],[79,.5],[76,.5],[79,1], [81,.5],[84,.5],[88,1],[86,.5],[84,.5],[81,1],
+  [83,.5],[81,.5],[79,.5],[81,.5],[83,1],[86,1], [84,3],[0,1]];
+const C_=[36,[60,64,67]], F_=[41,[60,65,69]], G_=[43,[59,62,67]], A_=[45,[60,64,69]];
+const CH = [C_,F_,G_,C_,A_,F_,G_,C_,F_,C_,F_,G_,C_,A_,G_,C_];
+let music = {on:false, master:null, timer:null, next:0, step:0, mi:0, mt:0, noise:null};
+const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+function ctx() { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); return AC; }
+function musicInit() {
+  const c = ctx();
+  music.master = c.createGain(); music.master.gain.value = .0;
+  const dly = c.createDelay(); dly.delayTime.value = BEAT * .5;
+  const fb = c.createGain(); fb.gain.value = .18;
+  const wet = c.createGain(); wet.gain.value = .2;
+  music.bus = c.createGain();
+  music.bus.connect(music.master); music.bus.connect(dly); dly.connect(fb).connect(dly); dly.connect(wet).connect(music.master);
+  music.master.connect(c.destination);
+  const len = c.sampleRate * .3, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  music.noise = buf;
+}
+function celesta(m, t, dur, vol) {
+  const c = AC, f = mf(m);
+  [[1, 'triangle', 1], [2.76, 'sine', .3], [5.4, 'sine', .1]].forEach(([mul, type, a]) => {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = f * mul;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * a, t + .008);
+    g.gain.exponentialRampToValueAtTime(.0005, t + Math.min(.9, Math.max(.25, dur * 1.1)));
+    o.connect(g).connect(music.bus); o.start(t); o.stop(t + 1);
+  });
+}
+function bass(m, t) {
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'triangle'; o.frequency.value = mf(m);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.34, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + BEAT * .9);
+  o.connect(g).connect(music.bus); o.start(t); o.stop(t + BEAT * 1.5);
+}
+function bells(t, v) {
+  const s = AC.createBufferSource(), hp = AC.createBiquadFilter(), g = AC.createGain();
+  s.buffer = music.noise; hp.type = 'highpass'; hp.frequency.value = 7000;
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .18);
+  s.connect(hp).connect(g).connect(music.bus); s.start(t); s.stop(t + .2);
+}
+function scheduleMusic() {
+  const c = AC;
+  while (music.next < c.currentTime + .4) {
+    const t = music.next, bar = Math.floor(music.step / 4) % 16, beat = music.step % 4;
+    const [root, tri] = CH[bar];
+    if (beat === 0) bass(root, t);
+    if (beat === 2) bass(root + 7, t);
+    if (beat === 1 || beat === 3) { tri.forEach(n => celesta(n, t, .25, .05)); bells(t, .07); }
+    else bells(t, .03);
+    bells(t + BEAT / 2, .03);
+    music.step++; music.next += BEAT;
+  }
+  while (music.mt < c.currentTime + .4) {
+    const [m, b] = MEL[music.mi];
+    if (m) celesta(m, music.mt, b * BEAT, .15);
+    music.mt += b * BEAT; music.mi = (music.mi + 1) % MEL.length;
+  }
+}
+function musicOn(v) {
+  ctx(); if (AC.state === 'suspended') AC.resume();
+  if (!music.master) musicInit();
+  music.on = v;
+  document.getElementById('musicBtn').classList.toggle('on', v);
+  document.getElementById('mlbl').textContent = v ? '音樂：開' : '音樂：關';
+  if (v) {
+    music.next = music.mt = AC.currentTime + .1; music.step = 0; music.mi = 0;
+    music.master.gain.setTargetAtTime(.5, AC.currentTime, .3);
+    clearInterval(music.timer); music.timer = setInterval(scheduleMusic, 100);
+  } else {
+    music.master.gain.setTargetAtTime(0, AC.currentTime, .15);
+    clearInterval(music.timer);
+  }
+}
+function duck(d) { if (music.on && music.master) music.master.gain.setTargetAtTime(d ? .12 : .5, AC.currentTime, .15); }
+document.getElementById('musicBtn').onclick = e => { e.stopPropagation(); musicOn(!music.on); };
+let firstTouch = true;
+document.addEventListener('pointerdown', e => { if (e.target.closest('#musicBtn')) { firstTouch = false; return; } if (firstTouch) { firstTouch = false; if (!music.on) musicOn(true); } }, {capture: true});
+
+/* ================= FULLSCREEN + HEIGHT ================= */
+document.getElementById('fsBtn').onclick = () => {
+  const d = document, el = d.documentElement;
+  if (!(d.fullscreenElement || d.webkitFullscreenElement)) (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+  else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+};
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => {
+  document.getElementById('fslbl').textContent = (document.fullscreenElement || document.webkitFullscreenElement) ? '離開全螢幕' : '全螢幕';
+}));
+let lift = 10;
+try { const v = localStorage.getItem('toyLift'); if (v !== null) lift = +v; } catch (e) {}
+function setLift(v) {
+  lift = Math.max(0, Math.min(40, v));
+  document.querySelector('.wrap').style.setProperty('--lift', lift + 'vh');
+  try { localStorage.setItem('toyLift', lift); } catch (e) {}
+}
+setLift(lift);
+document.getElementById('upBtn').onclick = () => { setLift(lift - 4); sfx.pop(); };
+document.getElementById('downBtn').onclick = () => { setLift(lift + 4); sfx.pop(); };
+
+/* ================= 0 LEARN ================= */
+const phr = (en, zh) => `<div class="phr"><div><span class="en">${en}</span><span class="zh">${zh}</span></div>${sayBtn(en)}</div>`;
+const who = (k, t, mood = 'happy', arms = 'down') => `<div class="who"><div class="kd">${kid(k, mood, arms)}</div>${t ? `<div class="ty">${toy(t)}</div>` : ''}</div>`;
+const SLIDES = [
+  () => `<h3><span class="tag">Today</span>今天我們要學什麼？</h3>
+    <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">${['robot','doll','top','bricks','cards','slime'].map(k => `<div style="width:92px;height:92px">${toy(k)}</div>`).join('')}</div>
+    <div class="big-banner">Toy Party! ${sayBtn('Toy Party! Let\'s play together!')}<span class="zh">玩具總動員──大家一起玩</span></div>
+    <div class="agenda zh"><div><b>${toy('robot')}</b>認識玩具<br><small>Toys</small></div><div><b style="display:flex;justify-content:center">${kid('Ben')}${kid('Mia')}</b>玩具不分男女<br><small>Toys are for everyone</small></div>
+      <div><b style="color:#ff6fa8">${ic('heart')}</b>尊重與分享<br><small>Respect & Share</small></div><div><b>${toy('teddy')}</b>愛惜玩具<br><small>Take care</small></div></div>`,
+  () => `<h3><span class="tag">Words</span>玩具單字 Toys <span class="zh" style="font-size:17px;font-weight:400">（點卡片聽發音）</span></h3>
+    <div class="vgrid">${TOYS.map(t => `<div class="vcard" onclick="speak('${t.en}')">${toy(t.k)}<span class="en">${t.en}</span><span class="zh">${t.zh}</span></div>`).join('')}</div>`,
+  () => `<h3><span class="tag">Sentence</span>你喜歡什麼玩具？</h3>
+    <div class="cols"><div class="panel"><div class="bubble">What toy do you like? ${sayBtn('What toy do you like?')}</div>${who('Leo')}<b>Leo</b></div>
+      <div class="panel"><div class="bubble">I like <span class="blank" id="blank">______</span>.</div>${who('Amy', null, 'happy', 'up')}<b>Amy</b></div></div>
+    <div class="think zh">點下面的玩具，換成你喜歡的！ Click a toy:</div>
+    <div class="chips">${TOYS.map(t => `<button class="chip" data-pl="${t.pl}">${toy(t.k)}${t.pl}</button>`).join('')}</div>`,
+  () => `<h3><span class="tag">Think</span>玩具有分男生、女生嗎？</h3>
+    <div class="cols"><div class="panel"><div class="bubble">I'm Ben. I like dolls. ${sayBtn('I\'m Ben. I like dolls.')}</div>${who('Ben', 'doll', 'happy', 'up')}</div>
+      <div class="panel"><div class="bubble">I'm Mia. I like spinning tops. ${sayBtn('I\'m Mia. I like spinning tops.')}</div>${who('Mia', 'top', 'happy', 'up')}</div></div>
+    <div class="big-banner">Toys are for everyone! ${sayBtn('Toys are for everyone!')}<span class="zh">玩具沒有分男生女生，喜歡就可以玩！</span></div>
+    <div class="think zh"><b>想一想：</b>你有沒有聽過「那是女生的玩具」、「那是男生玩的」？你覺得這樣說對嗎？</div>`,
+  () => `<h3><span class="tag">Think</span>顏色和心情，也沒有分男女</h3>
+    <div class="cols"><div class="panel"><div class="bubble">I like pink! ${sayBtn('I like pink!')}</div>${who('Leo', 'doll', 'happy', 'up')}
+        ${phr('Colors are for everyone.', '每種顏色，大家都可以喜歡。')}</div>
+      <div class="panel"><div class="bubble">I'm sad. ${sayBtn('I\'m sad.')}</div>${who('Ben', null, 'sad')}
+        ${phr('Everyone can cry.', '男生女生都可以哭、可以說出心情。')}</div></div>
+    <div class="think zh">男生可以溫柔、可以哭；女生可以勇敢、可以很有力氣。<b>每個人都可以做自己。</b></div>`,
+  () => `<h3><span class="tag">Respect</span>尊重彼此 Respect</h3>
+    <div class="cols"><div>
+      <div class="cols"><div class="panel"><div class="bubble">I like spinning tops.</div>${who('Amy', 'top')}</div><div class="panel"><div class="bubble">I like slime.</div>${who('Leo', 'slime')}</div></div>
+      ${phr('We are different. That\'s OK!', '我們喜歡的不一樣，沒關係！')}</div>
+      <div><div class="zh" style="font-size:22px;font-weight:700">尊重的好方法</div>
+        <ul class="rules zh"><li>不笑別人喜歡的東西</li><li>不說「你是男生／女生，不可以玩」</li><li>不排擠別人，邀請大家一起玩</li><li>稱讚別人：That's cool! 好酷喔！</li></ul>
+        ${phr('That\'s cool!', '好酷喔！')}${phr('Let\'s play together!', '我們一起玩吧！')}</div></div>`,
+  () => `<h3><span class="tag">Share</span>分享和輪流 Share & Take Turns</h3>
+    <div class="cols"><div class="panel"><div class="bubble">Can I play, please?</div><div style="display:flex;justify-content:center">${who('Mia')}${who('Ben', 'cards', 'happy', 'up')}</div><div class="bubble">Sure! Here you are.</div></div>
+      <div>${phr('Can I play, please?', '可以借我玩嗎？')}${phr('Sure! Here you are.', '好啊！給你。')}${phr('Thank you!', '謝謝你！')}${phr('Let\'s take turns.', '我們輪流玩。')}${phr('Let\'s share.', '我們一起分享。')}</div></div>
+    <div class="think zh"><b>記住：</b>想玩別人的玩具要先問，不能用搶的；別人在玩時，要耐心等。</div>`,
+  () => `<h3><span class="tag">Take care</span>愛惜玩具 Take Care of Toys</h3>
+    <div class="cols3">
+      <div class="panel"><div style="width:110px;height:110px;margin:auto">${toy('teddy')}</div>${phr('Be gentle.', '輕輕的玩。')}</div>
+      <div class="panel"><div style="width:110px;height:110px;margin:auto">${toy('bricks')}</div>${phr('Clean up!', '玩完要收好。')}</div>
+      <div class="panel"><div style="width:110px;height:110px;margin:auto">${toy('car')}</div>${phr('Put it back.', '放回原來的地方。')}</div></div>
+    <div class="cols" style="margin-top:8px">${phr('Don\'t throw it.', '不亂丟玩具。')}${phr('Fix it, please.', '壞掉了，請大人幫忙修。')}</div>
+    <div class="think zh">借來的玩具也要愛惜，玩完記得還給主人，說 <b>Thank you!</b></div>`,
+  () => `<h3><span class="tag">Let's talk</span>說說看</h3>
+    <div class="cols"><div><div class="think zh" style="margin:0">
+      <p>1. 你最喜歡什麼玩具？用英文說說看：<b>I like ___.</b></p>
+      <p>2. 如果有人說「男生不能玩洋娃娃」，你可以怎麼說？</p>
+      <p>3. 你想玩朋友的玩具時，要怎麼問？</p>
+      <p>4. 玩具壞掉了，你會怎麼做？</p></div></div>
+      <div style="text-align:center"><div style="display:flex;justify-content:center">${who('Ben', 'doll', 'happy', 'up')}${who('Mia', 'robot', 'happy', 'up')}</div>
+      <div class="big-banner" style="font-size:28px">Everyone can play! ${sayBtn('Everyone can play!')}</div>
+      <button class="btn green" style="font-size:24px" onclick="goTo(1)">開始闖關 Let's play! ${ic('right')}</button></div></div>`,
+];
+let li = 0;
+function renderSlide() {
+  document.getElementById('slides').innerHTML = SLIDES.map((f, i) => `<div class="slide ${i === li ? 'on' : ''}">${i === li ? f() : ''}</div>`).join('');
+  document.getElementById('ldots').innerHTML = SLIDES.map((_, i) => `<i class="${i === li ? 'on' : ''}" data-i="${i}"></i>`).join('');
+  document.querySelectorAll('#ldots i').forEach(d => d.onclick = () => { li = +d.dataset.i; sfx.pop(); renderSlide(); });
+  document.getElementById('lprev').disabled = li === 0;
+  document.getElementById('lnext').disabled = li === SLIDES.length - 1;
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    document.getElementById('blank').textContent = c.dataset.pl; sfx.pop(); speak('I like ' + c.dataset.pl + '.');
+  });
+}
+document.getElementById('lprev').onclick = () => { if (li > 0) { li--; sfx.pop(); renderSlide(); } };
+document.getElementById('lnext').onclick = () => { if (li < SLIDES.length - 1) { li++; sfx.pop(); renderSlide(); } };
+renderSlide();
+
+/* ================= 1 GACHA ================= */
+const capCols = ['#ff9ec7', '#9ad3f5', '#ffd36e', '#7fd18b', '#b08cff', '#ff9e6e'];
+(function drawMachine() {
+  const caps = [[80,120],[112,140],[146,124],[178,142],[98,92],[134,96],[168,98],[120,64],[152,70],[88,150],[150,150],[190,116]]
+    .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="17" fill="#fff"/><path d="M${x-17} ${y} A17 17 0 0 1 ${x+17} ${y}Z" fill="${capCols[i % 6]}" stroke-width="2.5"/>`).join('');
+  document.getElementById('machine').innerHTML = `<svg viewBox="0 0 270 360" class="wob" xmlns="http://www.w3.org/2000/svg">${G(`
+    <rect x="62" y="312" width="146" height="26" rx="10" fill="#ff8fa3"/>
+    <path d="M52 186 L218 186 L226 316 L44 316 Z" fill="#ff9ec7"/>
+    <circle cx="135" cy="108" r="96" fill="#eaf8ff"/>${caps}
+    <path d="M70 52 Q90 30 118 24" fill="none" stroke="#fff" stroke-width="7"/>
+    <rect x="44" y="176" width="182" height="20" rx="8" fill="#ff8fa3"/>
+    <rect x="98" y="206" width="74" height="26" rx="8" fill="#fff3a0"/>
+    <text x="135" y="226" text-anchor="middle" font-size="19" font-weight="700" font-family="Fredoka,sans-serif" fill="${S}" stroke="none">TOYS</text>
+    <rect x="100" y="282" width="70" height="30" rx="10" fill="${S}"/>
+    <g id="crank"><circle cx="135" cy="258" r="20" fill="#ffd36e"/><rect x="129" y="236" width="12" height="44" rx="6" fill="#fff"/><circle cx="135" cy="258" r="5" fill="${S}"/></g>`)}</svg>
+    <div class="hint zh" id="ghint">轉我！Turn!</div>`;
+  document.getElementById('crank').onclick = turnCrank;
+})();
+const shelf = document.getElementById('shelf');
+shelf.innerHTML = TOYS.map(t => `<div class="it no" data-k="${t.k}">${toy(t.k)}<span>${t.en}</span></div>`).join('');
+shelf.querySelectorAll('.it').forEach(el => el.onclick = () => { if (!el.classList.contains('no')) { const t = TOYS.find(x => x.k === el.dataset.k); showToy(t); } });
+let pool = [...TOYS], busy = false;
+function turnCrank() {
+  if (busy) return;
+  busy = true;
+  document.getElementById('ghint').classList.add('hidden');
+  const c = document.getElementById('crank');
+  c.classList.remove('spin'); void c.getBBox(); c.classList.add('spin');
+  sfx.crank();
+  if (!pool.length) pool = [...TOYS];
+  const t = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+  const col = capCols[Math.floor(Math.random() * 6)];
+  setTimeout(() => {
+    const r = document.getElementById('reveal');
+    r.innerHTML = `<div class="capsule" id="cap">
+      <svg class="top wob" viewBox="0 0 170 85">${G(`<path d="M8 82 A77 77 0 0 1 162 82 Z" fill="${col}"/><path d="M40 40 Q60 18 88 14" fill="none" stroke="#fff" stroke-width="6"/>`)}</svg>
+      <svg class="bot wob" viewBox="0 0 170 85">${G(`<path d="M8 3 A77 77 0 0 0 162 3 Z" fill="#fff"/>`)}</svg>
+      <div class="tap zh">點一下打開！ Open it!</div></div>`;
+    sfx.pop();
+    document.getElementById('cap').onclick = function () {
+      this.classList.add('open'); sfx.pop();
+      setTimeout(() => { showToy(t); busy = false; }, 450);
+    };
+  }, 900);
+}
+function showToy(t) {
+  const it = shelf.querySelector(`[data-k="${t.k}"]`);
+  it.classList.remove('no');
+  const pairs = [['Ben', 'Mia'], ['Leo', 'Amy'], ['Mia', 'Leo'], ['Amy', 'Ben']];
+  const [a, b] = pairs[TOYS.indexOf(t) % 4];
+  const line = `I like ${t.pl}!`;
+  document.getElementById('reveal').innerHTML = `<div class="toycard">
+      <div class="big">${toy(t.k)}</div>
+      <div class="word">${t.en} <span class="zh">${t.zh}</span> ${sayBtn(t.en)}</div>
+      <div class="likers">
+        <div class="liker"><div class="bubble">${line}</div>${kid(a, 'happy', 'up')}<b>${a}</b></div>
+        <div class="liker"><div class="bubble">Me too!</div>${kid(b, 'happy', 'up')}<b>${b}</b></div>
+      </div>
+      <div class="everyone zh">男生女生都可以喜歡${t.zh}！ ${sayBtn(`${line} Me too! Everyone can play!`)}</div>
+    </div>`;
+  speak(`${t.en}. ${line}`);
+  if (TOYS.every(x => !shelf.querySelector(`[data-k="${x.k}"]`).classList.contains('no')))
+    setTimeout(() => earn(1, '玩具櫃收集完成！'), 1600);
+}
+
+/* ================= 2 STAMP ================= */
+const CARDS = [
+  {who:'Ben', toy:'doll', en:'I like dolls. I like to play house!', zh:'我喜歡洋娃娃，我喜歡玩扮家家酒！', ok:true,
+   why:'男生也可以喜歡洋娃娃！', key:'Boys can play with dolls too!'},
+  {who:'Leo', toy:'robot', en:'Girls can\'t play with robots!', zh:'女生不可以玩機器人！', ok:false, mood:'mad',
+   why:'機器人大家都可以玩，不分男生女生。', key:'Girls can play with robots too!'},
+  {who:'Mia', toy:'car', en:'I like toy cars. Vroom, vroom!', zh:'我喜歡玩具車，噗噗噗！', ok:true,
+   why:'女生也可以喜歡玩具車！', key:'Everyone can play!'},
+  {who:'Amy', toy:'cards', en:'Ha ha! Pink is for girls only!', zh:'哈哈！粉紅色只有女生可以用！', ok:false, mood:'mad',
+   why:'顏色沒有分男生女生，誰都可以喜歡粉紅色。', key:'Colors are for everyone!'},
+  {who:'Ben', toy:'bricks', en:'You like cards. I like bricks. That\'s OK!', zh:'你喜歡卡牌，我喜歡樂高積木，沒關係！', ok:true,
+   why:'每個人喜歡的不一樣，我們互相尊重。', key:'We are different. That\'s OK!'},
+  {who:'Leo', toy:'top', en:'Go away! Spinning tops are for boys!', zh:'走開！戰鬥陀螺是男生玩的！', ok:false, mood:'mad',
+   why:'戰鬥陀螺女生也可以玩，不可以因為性別不讓別人一起玩。', key:'Girls can play with spinning tops too!'},
+  {who:'Mia', toy:'teddy', en:'Leo\'s teddy bear is so cute!', zh:'Leo 的泰迪熊好可愛！', ok:true,
+   why:'稱讚別人喜歡的東西，是尊重的表現。', key:'Good job! That\'s respect.'},
+  {who:'Amy', toy:'slime', en:'Ben is crying. Ha ha! Boys don\'t cry!', zh:'Ben 在哭。哈哈！男生不能哭！', ok:false, mood:'mad',
+   why:'男生女生都可以哭、都可以說出心情。', key:'Everyone can cry. It\'s OK.'},
+];
+let ci = 0, cardLocked = false;
+const stampArt = ok => svg(`<rect x="46" y="8" width="28" height="40" rx="12" fill="${ok ? '#b6e08a' : '#ffb3b3'}"/>
+  <rect x="30" y="46" width="60" height="18" rx="6" fill="#c98b5a"/><ellipse cx="60" cy="86" rx="44" ry="22" fill="${ok ? '#7fd18b' : '#ff7b7b'}"/>
+  ${ok ? '<circle cx="60" cy="86" r="13" fill="none" stroke="#fff" stroke-width="5"/>' : '<path d="M50 76 l20 20 M70 76 l-20 20" stroke="#fff" stroke-width="5"/>'}`);
+document.getElementById('stampOk').innerHTML = stampArt(true) + '<div><b>OK!</b> <span class="zh">可以</span></div>';
+document.getElementById('stampNo').innerHTML = stampArt(false) + '<div><b>Not OK</b> <span class="zh">不可以</span></div>';
+const imprintArt = ok => `<svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" class="wob">
+  <circle cx="75" cy="75" r="64" fill="none" stroke="${ok ? '#3fa34d' : '#e0464a'}" stroke-width="8" stroke-dasharray="${ok ? '0' : '0'}"/>
+  ${ok ? '<circle cx="75" cy="64" r="26" fill="none" stroke="#3fa34d" stroke-width="10"/>' : '<path d="M52 42 L98 88 M98 42 L52 88" stroke="#e0464a" stroke-width="11" stroke-linecap="round"/>'}
+  <text x="75" y="122" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="${ok ? '#3fa34d' : '#e0464a'}">${ok ? 'OK!' : 'NOT OK'}</text></svg>`;
+function renderCard() {
+  const c = CARDS[ci];
+  cardLocked = false;
+  document.getElementById('paper').innerHTML = `<div class="num">${ci + 1} / ${CARDS.length}</div>
+    <div class="scene2"><div class="kid">${kid(c.who, c.mood || 'happy')}</div><div class="toy">${toy(c.toy)}</div>
+    <div class="bubble"><b>${c.who}:</b> ${c.en} ${sayBtn(c.en)}<span class="zh">${c.zh}</span></div></div>
+    <div id="fb2"></div>`;
+  document.getElementById('prog2').innerHTML = CARDS.map((_, i) => `<i class="${i < ci ? 'done' : i === ci ? 'cur' : ''}"></i>`).join('');
+  setTimeout(() => speak(c.en), 300);
+}
+function doStamp(ok, x, y) {
+  if (cardLocked) return;
+  const paper = document.getElementById('paper');
+  const pr = paper.getBoundingClientRect();
+  if (x == null) { x = pr.width - 80; y = 120; }
+  const im = document.createElement('div');
+  im.className = 'imprint'; im.innerHTML = imprintArt(ok);
+  im.style.left = Math.max(0, Math.min(pr.width - 134, x - 65)) + 'px';
+  im.style.top = Math.max(0, Math.min(pr.height - 134, y - 65)) + 'px';
+  paper.appendChild(im); sfx.thunk();
+  paper.classList.remove('wiggle'); void paper.offsetWidth; paper.classList.add('wiggle');
+  const c = CARDS[ci], right = ok === c.ok, fb = document.getElementById('fb2');
+  if (right) {
+    cardLocked = true;
+    setTimeout(sfx.ding, 250);
+    fb.innerHTML = `<div class="feedback ok"><b class="zh">答對了！</b><span class="zh">${c.why}</span><span><b>${c.key}</b></span>${sayBtn(c.key)}
+      <button class="btn green" id="next2" style="margin-left:auto">${ci < CARDS.length - 1 ? 'Next ' + ic('right') : '完成！'}</button></div>`;
+    setTimeout(() => speak(c.key), 700);
+    document.getElementById('next2').onclick = () => {
+      sfx.pop();
+      if (ci < CARDS.length - 1) { ci++; renderCard(); }
+      else { earn(2, '你是尊重小達人！'); ci = 0; setTimeout(renderCard, 2700); }
+    };
+  } else {
+    setTimeout(sfx.boop, 250);
+    fb.innerHTML = `<div class="feedback no"><b class="zh">再想一想喔！</b><span class="zh">${c.ok ? '這句話有尊重別人嗎？好像有喔！' : '這樣說，別人會開心嗎？'}</span></div>`;
+    setTimeout(() => { im.style.transition = 'opacity .4s'; im.style.opacity = 0; setTimeout(() => im.remove(), 400); }, 1100);
+  }
+}
+document.querySelectorAll('.stamp').forEach(st => {
+  st.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const ok = st.dataset.v === 'ok', sx = e.clientX, sy = e.clientY;
+    const gh = document.createElement('div');
+    gh.className = 'ghost'; gh.innerHTML = stampArt(ok);
+    gh.style.left = sx + 'px'; gh.style.top = sy + 'px';
+    document.body.appendChild(gh);
+    const mv = ev => { gh.style.left = ev.clientX + 'px'; gh.style.top = ev.clientY + 'px'; };
+    const up = ev => {
+      window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+      gh.remove();
+      const moved = Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8;
+      const pr = document.getElementById('paper').getBoundingClientRect();
+      if (!moved) doStamp(ok);
+      else if (ev.clientX > pr.left && ev.clientX < pr.right && ev.clientY > pr.top && ev.clientY < pr.bottom)
+        doStamp(ok, ev.clientX - pr.left, ev.clientY - pr.top);
+    };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+  });
+});
+renderCard();
+
+/* ================= 3 THEATER ================= */
+const SCENES = [
+  {L:'Ben', R:'Mia', toy:'car', toyAt:'mid', mood:['mad', 'mad'],
+   prob:'Ben 和 Mia 都想玩這台玩具車，怎麼辦？', probEn:'Ben and Mia both want the car.',
+   ch:[{en:'Mine! Mine!', zh:'搶過來：「是我的！」'}, {en:'Let\'s take turns!', zh:'我們輪流玩吧！', ok:true}, {en:'Waaah!', zh:'大哭跑走'}],
+   after:{anim:'turns', lines:['Your turn!', 'Thank you!']}},
+  {L:'Leo', R:'Amy', toy:'bricks', toyAt:'L', mood:['happy', 'sad'],
+   prob:'Amy 沒有玩具，一個人在旁邊。Leo 可以怎麼做？', probEn:'Amy has no toys.',
+   ch:[{en:'No! My bricks!', zh:'「不行！是我的積木！」'}, {en:'(Look away.)', zh:'假裝沒看到'}, {en:'Let\'s play together!', zh:'我們一起玩吧！', ok:true}],
+   after:{anim:'mid', lines:['Let\'s play together!', 'Yay! Thank you!']}},
+  {L:'Mia', R:'Ben', toy:'top', toyAt:'R', mood:['wow', 'happy'],
+   prob:'Mia 也想玩 Ben 的戰鬥陀螺，要怎麼說？', probEn:'Mia wants to play with the spinning top.',
+   ch:[{en:'Can I play with it, please?', zh:'可以借我玩嗎？', ok:true}, {en:'Give it to me!', zh:'「給我！」'}, {en:'(Take it away.)', zh:'直接拿走'}],
+   after:{anim:'give', lines:['Can I play, please?', 'Sure! Here you are.']}},
+  {L:'Amy', R:'Mia', toy:'doll', toyAt:'floor', mood:['wow', 'sad'],
+   prob:'Amy 不小心把 Mia 的洋娃娃弄掉了，怎麼辦？', probEn:'Oops! The doll fell down.',
+   ch:[{en:'Not me!', zh:'「不是我！」'}, {en:'I\'m sorry!', zh:'說對不起，把它撿起來還給她', ok:true}, {en:'(Run away.)', zh:'趕快跑走'}],
+   after:{anim:'pickup', lines:['I\'m sorry!', 'That\'s OK.']}},
+];
+let si = 0, hearts = 0;
+const toyPos = {mid:['calc(50% - 46px)', '24px'], L:['calc(16% + 120px)', '40px'], R:['calc(84% - 212px)', '40px'], floor:['calc(50% - 46px)', '6px']};
+function renderScene() {
+  const sc = SCENES[si], st = document.getElementById('stage3');
+  st.innerHTML = `<div class="k l" id="kl">${kid(sc.L, sc.mood[0])}</div><div class="k r" id="kr">${kid(sc.R, sc.mood[1])}</div>
+    <div class="t3" id="t3">${toy(sc.toy)}</div>`;
+  const t = document.getElementById('t3');
+  t.style.left = toyPos[sc.toyAt][0]; t.style.bottom = toyPos[sc.toyAt][1];
+  if (sc.toyAt === 'floor') t.style.transform = 'rotate(80deg)';
+  document.getElementById('q3').innerHTML = `<div class="prob"><span class="zh">${sc.prob}</span> <span style="opacity:.7">${sc.probEn}</span></div>
+    <div class="choices">${sc.ch.map((c, i) => `<button class="choice" data-i="${i}"><span class="en">${c.en}</span><span class="zh">${c.zh}</span></button>`).join('')}</div>`;
+  document.querySelectorAll('.choice').forEach(b => b.onclick = () => pick(b, sc.ch[+b.dataset.i]));
+}
+function bubbleAt(side, txt) {
+  const st = document.getElementById('stage3'), b = document.createElement('div');
+  b.className = 'say3'; b.textContent = txt;
+  b.style[side === 'L' ? 'left' : 'right'] = '6%';
+  st.appendChild(b); return b;
+}
+function pick(btn, c) {
+  const sc = SCENES[si];
+  if (!c.ok) {
+    btn.classList.add('wrong'); sfx.boop();
+    document.getElementById('kl').innerHTML = kid(sc.L, 'sad');
+    document.getElementById('kr').innerHTML = kid(sc.R, 'sad');
+    speak(c.en.replace(/[()]/g, ''));
+    return;
+  }
+  document.querySelectorAll('.choice').forEach(b => b.disabled = true);
+  btn.classList.add('right'); sfx.ding();
+  const kl = document.getElementById('kl'), kr = document.getElementById('kr'), t = document.getElementById('t3');
+  const [l1, l2] = sc.after.lines;
+  kl.innerHTML = kid(sc.L, 'happy');
+  bubbleAt('L', l1); speak(l1);
+  setTimeout(() => {
+    kr.innerHTML = kid(sc.R, 'happy', 'up');
+    bubbleAt('R', l2); speak(l2);
+    const a = sc.after.anim;
+    if (a === 'turns') { t.style.left = toyPos.L[0]; setTimeout(() => t.style.left = toyPos.R[0], 1000); }
+    if (a === 'mid') { t.style.left = toyPos.mid[0]; kl.innerHTML = kid(sc.L, 'happy', 'up'); }
+    if (a === 'give') { t.style.left = toyPos.L[0]; }
+    if (a === 'pickup') { t.style.transform = 'none'; t.style.bottom = '40px'; t.style.left = toyPos.R[0]; }
+    const st = document.getElementById('stage3');
+    for (let i = 0; i < 3; i++) setTimeout(() => { const h = document.createElement('div'); h.className = 'heart'; h.innerHTML = ic('heart'); h.style.color = '#ff6fa8'; h.style.left = (42 + i * 6) + '%'; h.style.top = '90px'; st.appendChild(h); }, i * 200);
+  }, 1300);
+  hearts++;
+  document.querySelectorAll('#meter .h').forEach((h, i) => h.classList.toggle('on', i < hearts));
+  setTimeout(() => {
+    const q = document.getElementById('q3');
+    const nb = document.createElement('button');
+    nb.className = 'btn green'; nb.style.marginTop = '12px';
+    nb.innerHTML = si < SCENES.length - 1 ? '下一幕 Next ' + ic('right') : '謝幕！The End';
+    nb.onclick = () => {
+      sfx.pop();
+      if (si < SCENES.length - 1) { si++; renderScene(); }
+      else { earn(3, '分享好朋友！'); si = 0; hearts = 0; document.querySelectorAll('#meter .h').forEach(h => h.classList.remove('on')); setTimeout(renderScene, 2700); }
+    };
+    q.appendChild(nb);
+  }, 2400);
+}
+renderScene();
+
+/* ================= 4 HOSPITAL ================= */
+let hospStep = 0, hospInited = -1;
+const hstage = document.getElementById('hstage'), htext = document.getElementById('htext');
+function setSteps(n) {
+  document.querySelectorAll('#hsteps span').forEach((s, i) => { s.className = i < n ? 'done' : i === n ? 'on' : ''; });
+}
+function hospStart(n) {
+  if (hospInited === n) return;
+  hospInited = n; setSteps(n);
+  hstage.innerHTML = ''; hstage.onpointerdown = hstage.onpointermove = hstage.onpointerup = hstage.onpointerleave = null;
+  [hospClean, hospFix, hospTidy][n]();
+}
+function nextHosp(msg) {
+  const b = document.createElement('button');
+  b.className = 'btn green'; b.innerHTML = hospStep < 2 ? '下一位病人 Next ' + ic('right') : '出院囉！Bye-bye!';
+  b.onclick = () => {
+    sfx.pop();
+    if (hospStep < 2) { hospStep++; hospStart(hospStep); }
+    else { setSteps(3); earn(4, '玩具小醫生！'); setTimeout(() => { hospStep = 0; hospInited = -1; hospStart(0); }, 2700); }
+  };
+  htext.appendChild(b);
+}
+function hospClean() {
+  htext.innerHTML = `<b>Clean the teddy bear.</b> <span class="zh">泰迪熊髒髒的，用海綿輕輕擦乾淨！</span> ${sayBtn('Clean the teddy bear. Be gentle!')}`;
+  hstage.innerHTML = `<div class="patient" style="width:250px;height:250px">${toy('teddy', {mood:'sad'})}</div>
+    <div class="sponge" id="sponge" style="left:82%;top:70%">${svg(`<rect x="8" y="14" width="104" height="70" rx="16" fill="#fff3a0"/><rect x="8" y="58" width="104" height="26" rx="10" fill="#7fd18b"/>
+      <circle cx="34" cy="34" r="5" fill="#f2d27a" stroke="none"/><circle cx="62" cy="28" r="4" fill="#f2d27a" stroke="none"/><circle cx="86" cy="40" r="5" fill="#f2d27a" stroke="none"/>`, '0 0 120 100')}</div>
+    <div class="zh" style="position:absolute;right:4%;top:80%;font-size:18px"><span style="font-size:30px">${ic('hand')}</span> 按住拖著擦</div>`;
+  const pr = hstage.querySelector('.patient');
+  const spots = [[-58, -78], [30, -62], [-14, -18], [46, 18], [-52, 44], [10, 70], [64, -20]].map(([dx, dy]) => {
+    const m = document.createElement('div');
+    m.className = 'mud';
+    m.innerHTML = `<svg viewBox="0 0 56 46" class="wob"><path d="M8 22 Q4 6 22 8 Q30 0 40 8 Q54 10 50 26 Q54 40 36 40 Q26 46 16 40 Q2 38 8 22Z" fill="#8a6440" opacity=".85"/></svg>`;
+    m.dataset.dx = dx; m.dataset.dy = dy; m.life = 1;
+    hstage.appendChild(m); return m;
+  });
+  const place = () => {
+    const r = hstage.getBoundingClientRect();
+    spots.forEach(m => { m.style.left = (r.width / 2 + +m.dataset.dx - 28) + 'px'; m.style.top = (r.height * .44 + +m.dataset.dy - 23) + 'px'; });
+  };
+  place();
+  const sp = document.getElementById('sponge');
+  let down = false, done = false;
+  hstage.onpointerdown = e => { down = true; hstage.setPointerCapture(e.pointerId); move(e); };
+  hstage.onpointerup = hstage.onpointerleave = () => down = false;
+  const move = e => {
+    const r = hstage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    sp.style.left = x + 'px'; sp.style.top = y + 'px';
+    if (!down || done) return;
+    spots.forEach(m => {
+      if (m.life <= 0) return;
+      const mx = parseFloat(m.style.left) + 28, my = parseFloat(m.style.top) + 23;
+      if (Math.hypot(mx - x, my - y) < 48) {
+        m.life -= .06; m.style.opacity = Math.max(0, m.life);
+        if (Math.random() < .25) { sfx.squeak(); sparkle(hstage, x - 10, y - 20, 'bubble'); }
+        if (m.life <= 0) sparkle(hstage, mx - 14, my - 14);
+      }
+    });
+    if (spots.every(m => m.life <= 0)) {
+      done = true;
+      pr.innerHTML = toy('teddy'); pr.classList.add('wiggle'); sfx.ding();
+      for (let i = 0; i < 6; i++) setTimeout(() => sparkle(hstage, r.width / 2 - 120 + Math.random() * 240, r.height * .2 + Math.random() * 180), i * 120);
+      htext.innerHTML = `<b>Thank you!</b> <span class="zh">泰迪熊變乾淨了！玩完要記得保持乾淨喔。</span> ${sayBtn('Thank you! I am clean now!')}`;
+      speak('Thank you! I am clean now!');
+      nextHosp();
+    }
+  };
+  hstage.onpointermove = move;
+}
+function makeDrag(el, onDrop) {
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation();
+    el.setPointerCapture(e.pointerId);
+    const r = hstage.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const ox = e.clientX - er.left, oy = e.clientY - er.top, start = [el.style.left, el.style.top];
+    el.classList.add('dragging'); el.classList.remove('back'); sfx.pop();
+    const mv = ev => { el.style.left = (ev.clientX - r.left - ox) + 'px'; el.style.top = (ev.clientY - r.top - oy) + 'px'; };
+    const up = ev => {
+      el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up);
+      el.classList.remove('dragging');
+      if (!onDrop(el, ev.clientX, ev.clientY)) { el.classList.add('back'); el.style.left = start[0]; el.style.top = start[1]; sfx.boop(); }
+    };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
+  });
+}
+const inside = (x, y, el, pad = 0) => { const r = el.getBoundingClientRect(); return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; };
+function hospFix() {
+  htext.innerHTML = `<b>Fix the robot.</b> <span class="zh">機器人的手掉了！把手拖回去裝好。</span> ${sayBtn('Oh no! Fix the robot!')}`;
+  hstage.innerHTML = `<div class="patient" id="rob" style="width:250px;height:250px">${toy('robot', {noArm:true, mood:'sad'})}</div>
+    <div class="target" id="tgt"></div>
+    <div class="drag" id="arm" style="left:12%;top:70%;width:70px;height:70px">${svg('<path d="M20 30 L60 70" fill="none" stroke-width="5"/><circle cx="64" cy="74" r="9" fill="#ffd36e"/><circle cx="18" cy="28" r="6" fill="#ffd36e"/>', '0 0 90 90')}</div>`;
+  const rob = document.getElementById('rob'), tgt = document.getElementById('tgt');
+  const r = hstage.getBoundingClientRect(), rr = rob.getBoundingClientRect();
+  const tx = rr.left - r.left + rr.width * .78, ty = rr.top - r.top + rr.height * .68;
+  Object.assign(tgt.style, {left: tx - 36 + 'px', top: ty - 36 + 'px', width: '72px', height: '72px'});
+  makeDrag(document.getElementById('arm'), (el, x, y) => {
+    if (!inside(x, y, tgt, 40)) return false;
+    el.remove(); tgt.remove();
+    rob.innerHTML = toy('robot'); rob.classList.add('wiggle'); sfx.ding();
+    sparkle(hstage, tx - 10, ty - 20, 'wrench'); sparkle(hstage, tx + 10, ty - 40);
+    htext.innerHTML = `<b>Thank you! I'm OK now!</b> <span class="zh">機器人修好了！玩具要輕輕玩，不要亂丟。</span> ${sayBtn('Be gentle with your toys!')}`;
+    speak('Thank you! Be gentle with your toys!');
+    nextHosp(); return true;
+  });
+}
+function hospTidy() {
+  htext.innerHTML = `<b>Clean up! Put it back.</b> <span class="zh">玩完了，把玩具一個一個收回玩具箱！</span> ${sayBtn('Clean up, clean up! Put it back!')}`;
+  hstage.innerHTML = `<div id="box" style="position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:210px;height:155px">${svg(`
+      <path d="M14 70 L156 70 L148 150 L22 150 Z" fill="#ff9e6e"/><path d="M10 50 L160 50 L160 70 L10 70Z" fill="#ffb98f" id="lid"/>
+      <text x="85" y="122" text-anchor="middle" font-size="24" font-weight="700" font-family="Fredoka,sans-serif" fill="${S}" stroke="none">TOY BOX</text>
+      ${face(85, 94, .8)}`, '0 0 170 160')}</div><div id="cnt" style="position:absolute;left:50%;top:4%;transform:translateX(-50%);font-size:22px" class="zh"></div>`;
+  const spots = [[4, 8], [20, 2], [74, 6], [86, 30], [2, 46], [80, 62]];
+  const ks = ['top', 'car', 'cards', 'slime', 'doll', 'bricks'];
+  let left = ks.length;
+  const cnt = document.getElementById('cnt');
+  const upd = () => cnt.textContent = `還剩 ${left} 個 ｜ ${left} left`;
+  upd();
+  ks.forEach((k, i) => {
+    const d = document.createElement('div');
+    d.className = 'drag';
+    Object.assign(d.style, {left: spots[i][0] + '%', top: spots[i][1] + '%', width: '92px', height: '92px', transform: `rotate(${(i % 2 ? 1 : -1) * 14}deg)`});
+    d.innerHTML = toy(k);
+    hstage.appendChild(d);
+    makeDrag(d, (el, x, y) => {
+      if (!inside(x, y, document.getElementById('box'), 10)) return false;
+      el.remove(); left--; upd(); sfx.ding();
+      const t = TOYS.find(t => t.k === k); speak(t.en);
+      const r = hstage.getBoundingClientRect(); sparkle(hstage, x - r.left - 14, y - r.top - 30);
+      if (!left) {
+        cnt.textContent = '全部收好了！ All clean!';
+        document.getElementById('box').classList.add('wiggle');
+        htext.innerHTML = `<b>Good job! Everything is in the box.</b> <span class="zh">玩具收好不會弄丟，下次還能再玩！</span> ${sayBtn('Good job! Take care of your toys!')}`;
+        speak('Good job! Take care of your toys!');
+        nextHosp();
+      }
+      return true;
+    });
+  });
+}
+
+/* ================= 5 PROMISE ================= */
+const PROMISES = [
+  {en:'Toys are for everyone.', zh:'玩具沒有分男生、女生。', c:'#ff9ec7'},
+  {en:'I respect my friends.', zh:'我尊重朋友喜歡的東西。', c:'#9ad3f5'},
+  {en:'I share and take turns.', zh:'我會分享，也會輪流玩。', c:'#ffd36e'},
+  {en:'I take care of my toys.', zh:'我會愛惜、收好我的玩具。', c:'#7fd18b'},
+];
+const boxArt = (on, c) => svg(`<rect x="10" y="10" width="80" height="80" rx="16" fill="${on ? c : '#fff'}"/>${on ? '<path d="M26 52 L44 70 L76 30" fill="none" stroke-width="9"/>' : ''}`, '0 0 100 100');
+const pState = PROMISES.map(() => false);
+function renderPromises() {
+  document.getElementById('promises').innerHTML = PROMISES.map((p, i) => `<div class="pcard ${pState[i] ? 'on' : ''}" data-i="${i}">
+    <div class="box">${boxArt(pState[i], p.c)}</div><div class="txt"><span class="en">${p.en}</span><span class="zh">${p.zh}</span></div>${sayBtn(p.en)}</div>`).join('');
+  document.querySelectorAll('.pcard').forEach(c => c.onclick = e => {
+    if (e.target.closest('.say')) return;
+    const i = +c.dataset.i; pState[i] = !pState[i];
+    if (pState[i]) { sfx.ding(); speak(PROMISES[i].en); } else sfx.pop();
+    renderPromises();
+  });
+  if (pState.every(Boolean)) {
+    const ba = document.getElementById('badgearea');
+    if (ba.classList.contains('hidden')) { ba.classList.remove('hidden'); renderBadge(); earn(5, '玩具好朋友徽章！'); }
+  }
+}
+function renderBadge() {
+  const nm = document.getElementById('nm').value.trim() || '我';
+  const esc = nm.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  document.getElementById('badge').innerHTML = `<svg viewBox="0 0 300 330" class="wob" xmlns="http://www.w3.org/2000/svg">${G(`
+    <path d="M100 230 L80 320 L120 300 L140 330 L150 240Z" fill="#ff9ec7"/><path d="M200 230 L220 320 L180 300 L160 330 L150 240Z" fill="#9ad3f5"/>
+    <circle cx="150" cy="140" r="124" fill="#ffd36e"/><circle cx="150" cy="140" r="102" fill="#fffaf0" stroke-dasharray="8 8"/>
+    <g transform="translate(66 52) scale(.6)">${toyArt.robot()}</g><g transform="translate(162 52) scale(.6)">${toyArt.doll()}</g>`)}
+    <text x="150" y="160" text-anchor="middle" font-family="Huninn,sans-serif" font-size="26" fill="${S}">${esc}</text>
+    <text x="150" y="192" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${S}">Toy Friend</text>
+    <text x="150" y="216" text-anchor="middle" font-family="Huninn,sans-serif" font-size="17" fill="${S}">玩具好朋友</text></svg>`;
+}
+document.getElementById('nm').oninput = renderBadge;
+renderPromises();
+</script>
+</body>
+</html>
